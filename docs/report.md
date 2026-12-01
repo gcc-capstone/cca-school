@@ -14,7 +14,13 @@
 
 Pigeon Connect is a school communication application being developed for our client, Central Christian Academy in Houston, PA, to replace the school's current app. The purpose of this project is to streamline communication among teachers, parents, and administrators and to keep student information, particularly transportation arrangements, accurate and accessible to everyone who needs it. The target users are the teachers and parents associated with the school, along with the administrators and other faculty who send school-wide announcements and manage student records. Because student information changes frequently, the application is designed so that it can be updated as needed.
 
-The main features of Pigeon Connect support communication and transportation management. Teachers and parents can exchange direct messages, and teachers and administrators can send announcements to a single class or to the entire school. Parents choose how they receive these notifications: through the app, by email, or in a printable form. For transportation, parents can update their child's transportation type when plans change, and teachers and administrators must approve each change before it appears on the transportation dashboard that teachers use at the end of the school day.
+The main features of Pigeon Connect support communication and transportation management. 
+> [!IMPORTANT]
+> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+>
+> fix above - not a sentence 
+
+Teachers and parents can exchange direct messages, and teachers and administrators can send announcements to a single class or to the entire school. Parents choose how they receive these notifications: through the app, by email, or in a printable form. For transportation, parents can update their child's transportation type when plans change, and teachers and administrators must approve each change before it appears on the transportation dashboard that teachers use at the end of the school day.
 
 ## Representative Tasks
 
@@ -22,6 +28,11 @@ Pigeon Connect is intended to functionally replace the school's current communic
 
 - **MVP:** Admins can view all students in the school.
     - Lisa is an admin at the school. She receives a call from Jill's parents. They do not know whether they have an account in Pigeon Connect, so they ask Lisa to check for them. After logging on, she can see every account affiliated with the school. She locates Jill's account and confirms to the parents that Jill is in the system.
+
+> [!IMPORTANT]
+> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+>
+> I dont understand the need for this -- do they need an account that is created by the admins before downloading the app???  if so - i would prefer this to be automated rather than having a call --- they download the app (maybe on a new phone) - enter identifying info --- and if they have an account already  it might just do a 2-factor to make sure this a valid login, and if they dont have an account a request is sent to to the admin who can check details and confirm (perhaps need a phone call still here depending on the identifying info of the request - but the above seems like an outdated workflow)  
 
 - **MVP:** Teachers can view all students in their classes.
     - Mark, a science teacher, is trying to learn the names of all the students in his classes. Although he is usually great at remembering names, a few students from his chemistry class keep slipping his mind. He logs into Pigeon Connect, locates his chemistry class, and finds the names of the three students he forgot.
@@ -34,21 +45,46 @@ Pigeon Connect is intended to functionally replace the school's current communic
 
 - **MVP:** Teachers can contact the parents of a particular student in a one-on-one conversation.
     - Amanda Bright has been struggling in her sixth-grade math class. Her teacher, Ms. Roller, wants to meet with Amanda's parents to discuss options for supporting her better. Ms. Roller messages only Amanda's parents so that they can talk through the options.
+> [!IMPORTANT]
+> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+>
+> I think perhaps this should not be mvp - announcements and notifications are a different animal than in-app chat
+
 
 - **MVP:** Parents can receive communications from the school through the app, by email, or in printed form.
     - Mary and John prefer to have physical records of important information so that they can pin it to the cork board in their kitchen. When they began using the new app for their son's school, they noticed that they could receive notifications from the school in the app, by email, or in a printable form. Now, every time their son's teacher communicates important information about upcoming dates and events, Mary and John easily print the notification and pin it next to their calendar in the kitchen.
+> [!IMPORTANT]
+> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+>
+> maybe not mvp?
+
 
 - **MVP:** Parents can contact the school to communicate a change of transportation for their child.
     - Holly's father has an emergency that requires him to travel out of town for a meeting, so he will not be home in the evening when Holly gets off her bus. He has asked Holly's grandparents to watch her for the next few days. To communicate this change, Holly's father contacts the school through the app to say that his daughter will be picked up by her grandparents instead of taking the bus home.
 
+> [!IMPORTANT]
+> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+>
+> I think include that he checks back later and sees that it was viewed by admin and successfully communicated and changed????
+
 - **MVP:** Teachers can see the transportation status of their students on the dashboard of the app.
     - It is the end of the school day, and students are getting ready to leave. Mr. Smith, the homeroom teacher for the tenth-grade class, needs to separate the students into groups for pickup, bus, and after-school programs. Through the app, he sees the transportation status of each of his homeroom students on his dashboard. He notices that Holly was changed from bus line to parent pickup, so he can make sure she is in the correct group and does not accidentally get on the bus home.
+> [!IMPORTANT]
+> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+>
+> Even though this is in the next one, i think you should add that they ack this somehow -- still leave the next task
+
 
 - **MVP:** Two approvals by teachers or admins must be made before a student's end-of-day transportation status is updated on the dashboard.
     - When Holly's father notifies the school that Holly will be parent pickup and not on the bus, Lisa, the admin who received the phone call, creates a transportation status change request and enters one approval for it. Mr. Smith, Holly's end-of-day homeroom teacher, sees the change request and gives the second approval. Holly's transportation status on the dashboard is then officially changed from bus line to parent pickup for the day.
 
 - **MVP:** At the end of the school year, the app's database is archived and cleared, keeping only the necessary and recurring information, to make room for the next school year's student database.
     - The school year is over, and administration is already preparing for the next one. Steve, the school's IT expert, is in charge of the system database. He archives all of the records from this school year and clears the database so that, when next year's student database is uploaded, the parents of the fifth-grade class will not still receive notifications meant for the fourth-grade class. Steve also ensures that the contact information of new students' parents is uploaded into the system, while the parents of graduates are no longer in the system after the archive and clearing process.
+
+> [!IMPORTANT]
+> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+>
+> good task but not mvp?  can be done manually if necessary
 
 - Teachers can schedule events for their class.
     - Mr. Allen, an eighth-grade science teacher, wants to take his students on a field trip to the Carnegie Science Center. Using the app, he creates an event entry that is visible to all the parents in the class.
@@ -58,6 +94,11 @@ Pigeon Connect is intended to functionally replace the school's current communic
 
 - All users can view their respective calendars.
     - Dave is the parent of an eighth-grade student and a high school junior. He wants to know whether any upcoming events require his attention. After logging onto the app, he views his calendar, which displays a field trip for his eighth grader and a dance for his high school junior.
+
+> [!IMPORTANT]
+> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+>
+> I think maybe missing one mvp task --- when parents log on the first time - do they provide any info like childrens names and childrens teacher??? or do admins do all of this manually --- seems like it could save admins time if this is something parents know --- but this is optional --- do what the school wants but if there is info at first login or optional info that can be added later - include here and the effects of adding info 
 
 ## Related Work
 
@@ -88,6 +129,13 @@ School Dismissal Manager is not free to use, and it does not offer communication
 Seesaw is an application and website that provides many resources for schools, focused on helping students learn. It provides teacher-led AI, learning activities and tools for students, communication tools for parents and teachers, and more. Our school communication application will not contain all of these features but will focus on the same kinds of communication tools. Seesaw allows teachers to send reminders that parents can interact with, as well as back-and-forth messaging between a parent and a teacher.
 
 Seesaw also provides analytics on student performance. While our application is not focused on student performance, it may include a similar feature for viewing analytics on parent communication changes throughout the year. Seesaw also allows messages to be translated into different languages, which makes communication clearer and more inclusive and may be a beneficial feature for our application. Seesaw is free but has premium features that teachers can purchase. While Seesaw provides many more tools than our application, its communication features are very similar to those we will include, alongside our transportation communication tool (Seesaw).
+
+
+> [!IMPORTANT]
+> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+>
+> Please add numbered in-text citations (e.g., [1], [2]) throughout your Related Work section and use the corresponding numbers in your bibliography. Readers should be able to identify which sources support your claims.
+
 
 
 ## Bibliography
