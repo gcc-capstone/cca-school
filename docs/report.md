@@ -136,6 +136,36 @@ Seesaw also provides analytics on student performance. While our application is 
 >
 > Please add numbered in-text citations (e.g., [1], [2]) throughout your Related Work section and use the corresponding numbers in your bibliography. Readers should be able to identify which sources support your claims.
 
+## Improvements from UI Version 1.0 to Version 2.0
+
+
+### Improvement #1
+#### Before
+![Initial classes view](initial-classes-view.png)
+
+#### After
+![Improved classes view](improved-classes-view.png)
+
+In user testing, many people didn't know which page they were on, and they often clicked the nav bar link for the page they were already viewing. We also received feedback that teachers would prefer using colors to sort their classes instead of seeing a plain white view for all of them.
+
+We solved the navigation problem by darkening the nav bar and highlighting the current page. This separates the nav bar from the rest of the page and makes it clear where you are. For teachers, we also made the Classes page the first page they see after logging in. Previously, they landed on Announcements.
+
+We solved the classes problem by letting teachers assign a color to each class, as shown in the "after" photo. This makes classes easier to identify and lets teachers customize their page. Additionallly, we created filters for the classes. This allows teachers to 'unclutter' their view if they have too many classes and they need to find a specific one.
+
+
+### Improvement #2
+
+#### Before
+![Initial announcements page](initial-announcements-page.png)
+
+#### After
+![Improved annoucements page](improved-announcements-page.png)
+
+In user testing, many people couldn't find where to send announcements because that option was in the nav bar, which wasn't very clear. Users were also confused by the dates on announcements, which showed when the post was made rather than the date of the event it described. In addition, the summaries on the announcement cards discouraged users from clicking through to read the full announcement.
+
+We fixed the announcement creation problem by adding a clear, dark button with a plus sign that prompts users to send an announcement. The option now lives on the Announcements page instead of in the nav bar, which is where users expect to find it.
+
+We fixed the card problems by replacing the post dates with the dates of the associated events. We also removed the summaries so users click into each announcement to see the full details.
 
 
 ## Bibliography
