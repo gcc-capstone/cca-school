@@ -102,34 +102,58 @@ Pigeon Connect is intended to functionally replace the school's current communic
 
 ## Related Work
 
-This section compares Pigeon Connect with four existing products that offer similar communication or transportation features: ClassDojo, Pikmykid, School Dismissal Manager, and Seesaw. Each comparison identifies what our application will share with the product, where it will differ, and what our team learned from the comparison.
+This section compares Pigeon Connect with four existing products that offer similar communication or transportation features: ClassDojo [1], Pikmykid [2], School Dismissal Manager [3], and Seesaw [4]. Each comparison identifies what our application will share with the product, where it will differ, and what our team learned from the comparison.
 
 ### ClassDojo
 
-ClassDojo is a website and application that allows communication between teachers and students. It includes the ability for teachers to add calendar events and send images that parents can view and interact with. ClassDojo contains some elements that will not be included in our school communication application. An example is an option for students to gain points for behavior, which is also viewable by parents. Our application will not have that feature but will contain more options for communication between school staff and parents about changing and viewing transportation updates. It will also give parents more options for how they receive updates, such as through text or email.
+ClassDojo is a website and application that allows communication between teachers and students [1]. It includes the ability for teachers to add calendar events and send images that parents can view and interact with [1]. ClassDojo contains some elements that will not be included in our school communication application. An example is an option for students to gain points for behavior, which is also viewable by parents [1]. Our application will not have that feature but will contain more options for communication between school staff and parents about changing and viewing transportation updates. It will also give parents more options for how they receive updates, such as through text or email.
 
-Our client already uses ClassDojo as an optional resource for parents to communicate with teachers. Our application would replace the communication aspects of ClassDojo, making them better suited to the school's needs, specifically by including office staff in transportation communication and in sending information to parents. ClassDojo has a very clean and inviting interface. It is free but has a "Plus" version that costs money. Our application may be able to add some of these costly features for free. One example is that our application will show whether a transportation change from a parent has been reviewed. ClassDojo requires the paid "Plus" subscription to see whether a teacher has viewed a message. Our application will add free features that match the school's specific needs (ClassDojo).
+Our client already uses ClassDojo as an optional resource for parents to communicate with teachers. Our application would replace the communication aspects of ClassDojo, making them better suited to the school's needs, specifically by including office staff in transportation communication and in sending information to parents. ClassDojo has a very clean and inviting interface [1]. It is free but has a "Plus" version that costs money [1]. Our application may be able to add some of these costly features for free. One example is that our application will show whether a transportation change from a parent has been reviewed. ClassDojo requires the paid "Plus" subscription to see whether a teacher has viewed a message [1]. Our application will add free features that match the school's specific needs (ClassDojo).
 
 ### Pikmykid
 
-Pikmykid is a website that focuses on school safety. It provides student hall passes, tools to help transportation run smoothly, emergency reunification systems, and more. Our school communication application relates to Pikmykid in the way it handles changing student transportation needs. Pikmykid provides a way for parents to make same-day or future changes to how their child gets home, such as being picked up by a parent or riding the bus. Our application will do the same, and it will also have other communication functions.
+Pikmykid is a website that focuses on school safety [2]. It provides student hall passes, tools to help transportation run smoothly, emergency reunification systems, and more [2]. Our school communication application relates to Pikmykid in the way it handles changing student transportation needs. Pikmykid provides a way for parents to make same-day or future changes to how their child gets home, such as being picked up by a parent or riding the bus [2]. Our application will do the same, and it will also have other communication functions.
 
-Pikmykid has some features that may be useful future additions to our application as we spend more time collecting information from current teachers at Central Christian Academy. Examples are making sure students are released to the correct adult and providing a way for parents to check in when they arrive to pick up their child. These features are not the focus of our application but may be discussed as future additions. Parents can download the Pikmykid application for free, but it is not free for schools to use. Purchasing it would help solve Central Christian Academy's transportation issues, but the school would be paying for more tools than it may need. We will be able to provide the exact features the school wants for free (Pikmykid).
+Pikmykid has some features that may be useful future additions to our application as we spend more time collecting information from current teachers at Central Christian Academy. Examples are making sure students are released to the correct adult and providing a way for parents to check in when they arrive to pick up their child [2]. These features are not the focus of our application but may be discussed as future additions. Parents can download the Pikmykid application for free, but it is not free for schools to use. Purchasing it would help solve Central Christian Academy's transportation issues, but the school would be paying for more tools than it may need. We will be able to provide the exact features the school wants for free (Pikmykid).
 
 ### School Dismissal Manager
 
-School Dismissal Manager is an application made to address issues specific to student transportation in schools. It allows parents to use an application on their phone to make updates about their child's transportation needs. It also provides a system to handle lines of cars waiting to pick up students. It provides some of the same features our school communication application will provide, such as updating teachers on student transportation changes through the application and sending app notifications to parents.
+School Dismissal Manager is an application made to address issues specific to student transportation in schools [3]. It allows parents to use an application on their phone to make updates about their child's transportation needs [3]. It also provides a system to handle lines of cars waiting to pick up students [3]. It provides some of the same features our school communication application will provide, such as updating teachers on student transportation changes through the application and sending app notifications to parents [3].
 
-One major difference is in how teachers are notified of changes. In School Dismissal Manager, teachers are notified of all student transportation changes only at the end of the day. In our application, changes will need approval from the teacher and/or office administrators (admins), and the teacher will be notified when the request arrives rather than all at once at the end of the day. School Dismissal Manager has an outdated interface and does not let parents use it through a website; it must be installed on their phones. It does let an admin set a time after which parents can no longer make changes, which would be a useful feature for our application.
+One major difference is in how teachers are notified of changes. In School Dismissal Manager, teachers are notified of all student transportation changes only at the end of the day [3]. In our application, changes will need approval from the teacher and/or office administrators (admins), and the teacher will be notified when the request arrives rather than all at once at the end of the day. School Dismissal Manager has an outdated interface and does not let parents use it through a website; it must be installed on their phones [3]. It does let an admin set a time after which parents can no longer make changes, which would be a useful feature for our application [3].
 
-School Dismissal Manager is not free to use, and it does not offer communication between parents and teachers that is unrelated to dismissal. Central Christian Academy would need to purchase this application as well as a communication application to meet all of its needs. This could make communication harder and more confusing, because more staff and parents would need multiple apps or websites to communicate clearly. Our school communication application will fulfill both needs for the school for free (SchoolDismissalManager).
+School Dismissal Manager is not free to use, and it does not offer communication between parents and teachers that is unrelated to dismissal [3]. Central Christian Academy would need to purchase this application as well as a communication application to meet all of its needs. This could make communication harder and more confusing, because more staff and parents would need multiple apps or websites to communicate clearly. Our school communication application will fulfill both needs for the school for free (SchoolDismissalManager).
 
 ### Seesaw
 
-Seesaw is an application and website that provides many resources for schools, focused on helping students learn. It provides teacher-led AI, learning activities and tools for students, communication tools for parents and teachers, and more. Our school communication application will not contain all of these features but will focus on the same kinds of communication tools. Seesaw allows teachers to send reminders that parents can interact with, as well as back-and-forth messaging between a parent and a teacher.
+Seesaw is an application and website that provides many resources for schools, focused on helping students learn [4]. It provides teacher-led AI, learning activities and tools for students, communication tools for parents and teachers, and more [4]. Our school communication application will not contain all of these features but will focus on the same kinds of communication tools. Seesaw allows teachers to send reminders that parents can interact with, as well as back-and-forth messaging between a parent and a teacher [4].
 
-Seesaw also provides analytics on student performance. While our application is not focused on student performance, it may include a similar feature for viewing analytics on parent communication changes throughout the year. Seesaw also allows messages to be translated into different languages, which makes communication clearer and more inclusive and may be a beneficial feature for our application. Seesaw is free but has premium features that teachers can purchase. While Seesaw provides many more tools than our application, its communication features are very similar to those we will include, alongside our transportation communication tool (Seesaw).
+Seesaw also provides analytics on student performance [4]. While our application is not focused on student performance, it may include a similar feature for viewing analytics on parent communication changes throughout the year. Seesaw also allows messages to be translated into different languages, which makes communication clearer and more inclusive and may be a beneficial feature for our application [4]. Seesaw is free but has premium features that teachers can purchase. While Seesaw provides many more tools than our application, its communication features are very similar to those we will include, alongside our transportation communication tool (Seesaw).
 
+### Fine-tuning UI
+
+Some of our biggest priorities when it comes to UI are the readability of pages, user's ability to understand where they are on the application, and reducing cognitive load. 
+
+Apple UI notes:
+Apple, the popular seller of SmartPhones and other technology, on their main website [5] have a good UI strategy involving the perceived transition between pages that we would like to take note of for our transitions. Whenever you click on a page of the navigation bar, the page below goes blank for a moment, and then the title of the page appears, followed by a a line of small clickable images below it. This can be seen with Figure 1 as the large "iPhone" title starts out as transparent and then is solid by Figure 2, also different clickable iPhone options consecutively appear one after another.
+
+We don't have to necessarily worry about the exact extent of how novel our text transitions are, but say even for something like the announcements page the title "announcements" appearing first, and then different announcements afterword, could help with comprehension of the page.
+
+It's also admirable how how in Figure 2 you can see the "iPhone" title is bold, big, and given plenty of space. You have to scroll down if you want to get more info than what is currently given. For our pages, uncluttering the space aroudn the title of our pages could help with comprehensability of where the user currently is. It's worthy to note that in Figure 2 the "iPhone" word on the nav bar isn't even highlighted, but it's still pretty clear where you are.
+
+It's also good to note that if you click on the same nav bar on the item as the page you already are on, the transition just happens again (page below nav abr goes blank for a second), we could defintiely borrow from this so users have a way of making sure they know what page they are on.
+
+Vercel UI notes:
+Vercel is a developer infrastructure and a cloud infrastructure company that has it's own customer website [6]. As seen in Figure 3, "Products" in the nav bar has its own special drop down menu that appears when hovering a cursor over it. For our application we may not want to have this option for every nav bar item on every page, but for say a teacher user, if they want to make an announcement while on another page, they may benefit from something like hovering their cursor over "announcements" and then clicking a "make an announcement" option instead of going to the full page and then finding that option.
+
+![alt text](image.png)
+Figure 1: Apple.com iPhone page as the transition starts
+
+![alt text](image-1.png)
+Figure 2: Apple.com iPhone page after the transition finishes
+
+![alt text](image-2.png)
+Figure 3: Drop down menu for "Products" in the nav bar, displayed on each page (in this image from the homepage)
 
 > [!IMPORTANT]
 > **INSTRUCTOR COMMENT — ACTION REQUIRED**
@@ -170,10 +194,14 @@ We fixed the card problems by replacing the post dates with the dates of the ass
 
 ## Bibliography
 
-ClassDojo. "ClassDojo Plus." ClassDojo, https://www.classdojo.com/plus/. Accessed 20 Sept. 2026.
+[1] ClassDojo. "ClassDojo Plus." ClassDojo, https://www.classdojo.com/plus/. Accessed 20 Sept. 2026.
 
-Pikmykid. "Dismissal Management." Pikmykid, https://www.pikmykid.com/solutions/dismissal-management. Accessed 20 Sept. 2026.
+[2] Pikmykid. "Dismissal Management." Pikmykid, https://www.pikmykid.com/solutions/dismissal-management. Accessed 20 Sept. 2026.
 
-SchoolDismissalManager. "How It Works." SchoolDismissalManager, https://www.schooldismissalmanager.com/HowItWorks.aspx. Accessed 20 Sept. 2026.
+[3] SchoolDismissalManager. "How It Works." SchoolDismissalManager, https://www.schooldismissalmanager.com/HowItWorks.aspx. Accessed 20 Sept. 2026.
 
-Seesaw. "Seesaw." Seesaw, https://seesaw.com/. Accessed 20 Sept. 2026.
+[4] Seesaw. "Seesaw." Seesaw, https://seesaw.com/. Accessed 20 Sept. 2026.
+
+[5] Apple. "Apple." https://www.apple.com/. Accessed 5 Dec. 2026.
+
+[6] Vercel. Vercel. https://vercel.com/home. Accessed 5 Dec. 2026.
