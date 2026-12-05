@@ -130,6 +130,30 @@ Seesaw is an application and website that provides many resources for schools, f
 
 Seesaw also provides analytics on student performance [4]. While our application is not focused on student performance, it may include a similar feature for viewing analytics on parent communication changes throughout the year. Seesaw also allows messages to be translated into different languages, which makes communication clearer and more inclusive and may be a beneficial feature for our application [4]. Seesaw is free but has premium features that teachers can purchase. While Seesaw provides many more tools than our application, its communication features are very similar to those we will include, alongside our transportation communication tool (Seesaw).
 
+### Fine-tuning UI
+
+Some of our biggest priorities when it comes to UI are the readability of pages, user's ability to understand where they are on the application, and reducing cognitive load. 
+
+Apple UI notes:
+Apple, the popular seller of SmartPhones and other technology, on their main website [5] have a good UI strategy involving the perceived transition between pages that we would like to take note of for our transitions. Whenever you click on a page of the navigation bar, the page below goes blank for a moment, and then the title of the page appears, followed by a a line of small clickable images below it. This can be seen with Figure 1 as the large "iPhone" title starts out as transparent and then is solid by Figure 2, also different clickable iPhone options consecutively appear one after another.
+
+We don't have to necessarily worry about the exact extent of how novel our text transitions are, but say even for something like the announcements page the title "announcements" appearing first, and then different announcements afterword, could help with comprehension of the page.
+
+It's also admirable how how in Figure 2 you can see the "iPhone" title is bold, big, and given plenty of space. You have to scroll down if you want to get more info than what is currently given. For our pages, uncluttering the space aroudn the title of our pages could help with comprehensability of where the user currently is. It's worthy to note that in Figure 2 the "iPhone" word on the nav bar isn't even highlighted, but it's still pretty clear where you are.
+
+It's also good to note that if you click on the same nav bar on the item as the page you already are on, the transition just happens again (page below nav abr goes blank for a second), we could defintiely borrow from this so users have a way of making sure they know what page they are on.
+
+Vercel UI notes:
+Vercel is a developer infrastructure and a cloud infrastructure company that has it's own customer website [6]. As seen in Figure 3, "Products" in the nav bar has its own special drop down menu that appears when hovering a cursor over it. For our application we may not want to have this option for every nav bar item on every page, but for say a teacher user, if they want to make an announcement while on another page, they may benefit from something like hovering their cursor over "announcements" and then clicking a "make an announcement" option instead of going to the full page and then finding that option.
+
+![alt text](image.png)
+Figure 1: Apple.com iPhone page as the transition starts
+
+![alt text](image-1.png)
+Figure 2: Apple.com iPhone page after the transition finishes
+
+![alt text](image-2.png)
+Figure 3: Drop down menu for "Products" in the nav bar, displayed on each page (in this image from the homepage)
 
 > [!IMPORTANT]
 > **INSTRUCTOR COMMENT — ACTION REQUIRED**
@@ -147,3 +171,7 @@ Seesaw also provides analytics on student performance [4]. While our application
 [3] SchoolDismissalManager. "How It Works." SchoolDismissalManager, https://www.schooldismissalmanager.com/HowItWorks.aspx. Accessed 20 Sept. 2026.
 
 [4] Seesaw. "Seesaw." Seesaw, https://seesaw.com/. Accessed 20 Sept. 2026.
+
+[5] Apple. "Apple." https://www.apple.com/. Accessed 5 Dec. 2026.
+
+[6] Vercel. Vercel. https://vercel.com/home. Accessed 5 Dec. 2026.
