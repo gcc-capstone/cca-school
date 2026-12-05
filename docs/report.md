@@ -1,7 +1,7 @@
 # Pigeon Connect
 ![Logo](./logo.png)
 
-*Last updated: September 24th, 2026*
+*Last updated: November 5, 2026*
 
 **Team Members:**
 - Peter Brumbach
@@ -135,6 +135,50 @@ Seesaw also provides analytics on student performance. While our application is 
 > **INSTRUCTOR COMMENT — ACTION REQUIRED**
 >
 > Please add numbered in-text citations (e.g., [1], [2]) throughout your Related Work section and use the corresponding numbers in your bibliography. Readers should be able to identify which sources support your claims.
+
+## Results from User Testing of UI Version 1.0
+
+### Testing Procedure
+The testing procedure started with some tasks to have users complete throughout the app. Some testers spent more time exploring the app on their own while others followed the list of tasks more closely.
+
+The tasks gave the users a specific role to follow in the web app as htey figured out how to perform a certain task this role should be able to complete.
+
+The tasks include:
+- You are a parent. Try submitting a transportation change request. You need to change your child’s transportation (Liam Thompson) to Parent Pick-up. 
+
+- You are a parent. Try changing your contact preferences from being in the app to email instead. Now sign out. 
+
+- You are a teacher. Try messaging the parents of a student (Emma Johnson) who is in your 6th Grade Science Class. 
+
+- You are a teacher. Try accepting the transportation request you got for a student (Noah Patel) who is switching from Walking Home to Parent Pick-up. Now sign out. 
+
+- You are an administrator. Try creating and sending an announcement that will only be sent to Grades 1st, 2nd, and 3rd. 
+
+After each task, a user was presented with questions to help the developers better understand what they were experiencing.
+
+The questions include:
+- What was confusing or difficult?
+- What would you improve?
+
+### Participants
+
+10 people tested the Pigeon Connect web app. The testers included a wide range of ages where some had more experienced with navigating apps than others. Multiple teachers, who are one of the main intended users of this app, participated in UI testing. One of these teachers works at Central Christian Academy which is who the app is being built for. Another testers was the office manager of Central Christian Academy and would be using this app daily as an admin role.
+
+### Results
+| Feature | Difficulties/Observations |
+|----------|----------|
+|  Navigation   |   Users struggled to notice the navigation bar as the main way to switch between screens. They also struggled to see that a new page appeared when they clicked a tab on the navigation bar.  |
+|  Send/Create New Announcement   |  Users expected to see a "Create New Announcement" button on the current announcements screen instead of a tab in the navigation bar.  |
+|  Contact Preferences  | Users expected to find the contact preference options by clicking on the profile icon. Instead, it had to be accessed by navigating through other screens.  |
+|  Visual Design |  Users felt that more color needed to be included throughout the app for greater visual distinction. |
+| Customized Class Cards| Users suggested the ability to be able to customize a class card as a teacher to make them more visually distinct and facilitate visual grouping.|
+| Filtering | Many users emphasized the need for filtering options throughout the app.|
+|Clutter| Users felt that some areas had a lot of dead space and other areas had too many wordy descriptions.|
+|Announcement Cards| Users suggested that the dates on an announcement card are the date of the event rather than the date it was posted. Also, they suggested removing the summary so that users will actually take the time to click on the announcement and read all the details instead of just skimming past it. |
+
+
+All testers completed the assigned tasks with little to no assistance. They also reported that the app was easy to use once they became familiar with its navigation and adjusted to the unexpected placement of certain buttons.
+
 
 ## Improvements from UI Version 1.0 to Version 2.0
 
