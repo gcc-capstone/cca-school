@@ -1,7 +1,7 @@
 # Pigeon Connect
 ![Logo](./logo.png)
 
-*Last updated: November 5, 2026*
+*Last updated: December 5, 2026*
 
 **Team Members:**
 - Peter Brumbach
@@ -33,17 +33,17 @@ Pigeon Connect is intended to functionally replace the school's current communic
     - As a science teacher, Mark enjoys giving his students fun experiments to do in class. Sometimes these experiments require students to bring in something from home. Mark wants to do an experiment involving paper towel rolls on Friday. It is currently Monday, and he wants to notify the parents so that their children have paper towel rolls in time. Mark creates a notification for his third-period science class that is sent to the parents of that class only, not to the parents of all his science classes.
 
 - **MVP:** Superadmins are able to create a new account for a new user.
-    - Joe is an superadmin at the school, and works in IT. He is notified that two new students have registered, and is given their info as well as a means to contact the parents. He logs into Pigeon Connect, creates a new parent account, giving it a default password that the parent will change once they log in with an onboarding process. He then adds two new students to the database, and links them to the parent account. After he is ready, he acknowledges and saves the new parent account. The system then sends an email to the parent, thanking them for registering and giving them information on how to log into their account.
+    - Joe is a superadmin at the school, and works in IT. He is notified that two new students have registered, and is given their info as well as a means to contact the parents. He logs into Pigeon Connect, creates a new parent account, giving it a default password that the parent will change once they log in with an onboarding process. He then adds two new students to the database, and links them to the parent account. After he is ready, he acknowledges and saves the new parent account. The system then sends an email to the parent, thanking them for registering and giving them information on how to log into their account.
 
 - **MVP:** Parents can use the app to notify the school of a change of transportation for their child.
-    - Holly's father has an emergency that requires him to travel out of town for a meeting, so he will not be home in the evening when Holly gets off her bus. He has asked Holly's grandparents to watch her for the next few days. To communicate this change, Holly's father changes his daughter's mode of transportation through the app to say that his daughter will be picked up by her grandparents instead of taking the bus home. Holly's homeroom teacher gets a notification about the change on her laptop or phone, and makes the appropriate accomodations at the end of the day when she checks each student's mode of transport, as well as acknowledging the change. Once the change is acknowledged, Holly's father gets a notification.
+    - Holly's father has an emergency that requires him to travel out of town for a meeting, so he will not be home in the evening when Holly gets off her bus. He has asked Holly's grandparents to watch her for the next few days. To communicate this change, Holly's father changes his daughter's mode of transportation through the app to say that his daughter will be picked up by her grandparents instead of taking the bus home. Holly's homeroom teacher gets a notification about the change on his laptop or phone, and makes the appropriate accommodations at the end of the day when he checks each student's mode of transport, as well as acknowledging the change. Once the change is acknowledged, Holly's father gets a notification.
 
 - **MVP:** Teachers can see the transportation status of their students on the dashboard of the app.
     - It is the end of the school day, and students are getting ready to leave. Mr. Smith, the homeroom teacher for the tenth-grade class, needs to separate the students into groups for pickup, bus, and after-school programs. Through the app, he sees the transportation status of each of his homeroom students on his dashboard. He notices that Holly was changed from bus line to parent pickup, so he can make sure she is in the correct group and does not accidentally get on the bus home, and he acknowledges the change.
 
 
 - **MVP:** Two approvals by teachers or admins must be made before a student's end-of-day transportation status is updated on the dashboard.
-    - When Holly's father notifies the school that Holly will be parent pickup and not on the bus, Lisa, the admin who received the phone call, creates a transportation status change request and enters one approval for it. Mr. Smith, Holly's end-of-day homeroom teacher, sees the change request and gives the second approval. Holly's transportation status on the dashboard is then officially changed from bus line to parent pickup for the day.
+    - When Holly's father notifies the school that Holly will be parent pickup and not on the bus, Lisa, the admin who received the change, creates a transportation status change request and enters one approval for it. Mr. Smith, Holly's end-of-day homeroom teacher, sees the change request and gives the second approval. Holly's transportation status on the dashboard is then officially changed from bus line to parent pickup for the day.
 
 - Parents can receive communications from the school through the app, by email, or in printed form.
     - Mary and John prefer to have physical records of important information so that they can pin it to the cork board in their kitchen. When they began using the new app for their son's school, they noticed that they could receive notifications from the school in the app, by email, or in a printable form. Now, every time their son's teacher communicates important information about upcoming dates and events, Mary and John easily print the notification and pin it next to their calendar in the kitchen.
