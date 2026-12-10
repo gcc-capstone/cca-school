@@ -22,6 +22,9 @@ class User(UserMixin, db.Model):
     phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
+    teaching_classes: Mapped[list["TeacherClass"]] = relationship("TeacherClass",
+        back_populates="teacher",
+        cascade="all, delete-orphan")
     announcements: Mapped[list["Announcement"]] = relationship("Announcement",back_populates="author")
 
 
