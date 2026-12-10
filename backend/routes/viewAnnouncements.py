@@ -2,7 +2,7 @@ import re
 from datetime import date
 from types import SimpleNamespace
 
-from flask import Blueprint, abort, redirect, render_template, url_for
+from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 # ---- Uncomment once the models import cleanly (see notes at the bottom) ----
 # from flask_login import current_user
@@ -131,36 +131,77 @@ def fmt_date(value):
     return f"{value:%b} {value.day}, {value.year}"
 
 
-# ---- The list page ----
-@bp.route("/announcements")
-def view_announcements():
+# ---- Shared by both list pages ----
+def get_role():
+    """The logged-in user's role, as the templates name it ("admin", "teacher", "parent")."""
     user_role = "Parent"   # TEMPORARY until login is set up
     # user_role = _role_value(current_user.role)
-    role = TEMPLATE_ROLES[user_role]
+    return TEMPLATE_ROLES[user_role]
 
-    read_ids = {4, 5}      # TEMPORARY until read-tracking exists
 
+def get_read_ids():
+    """Ids of the announcements this parent has already opened."""
+    return {4, 5}          # TEMPORARY until read-tracking exists
+
+
+def visible_announcements(role):
+    """Every announcement this user may see, newest first."""
     # ---- Real query (uncomment when the database is ready) ----
     # stmt = (db.select(Announcement)
     #           .options(selectinload(Announcement.author))
-    #           .order_by(Announcement.posted.desc(), Announcement.id.desc())
-    #           .limit(12))
+    #           .order_by(Announcement.posted.desc(), Announcement.id.desc()))
     # if role == "admin":
     #     # Admins only see announcements sent by the school
     #     stmt = (stmt.join(Announcement.author)
     #                 .where(User.role.in_([UserRole.ADMINISTRATOR, UserRole.SUPERADMIN])))
     # # TODO: for parents, filter by Announcement.target (their kids' classes / grades)
-    # announcements = db.session.execute(stmt).scalars().all()
+    # return db.session.execute(stmt).scalars().all()
 
     # ---- Fake version of the query above ----
     announcements = FAKE_ANNOUNCEMENTS
     if role == "admin":
         announcements = [a for a in announcements if _role_value(a.author.role) in SCHOOL_ROLES]
-    announcements = sorted(announcements, key=lambda a: (a.posted, a.id), reverse=True)[:12]
+    return sorted(announcements, key=lambda a: (a.posted, a.id), reverse=True)
+
+
+# ---- The list page (most recent announcements) ----
+RECENT_LIMIT = 12
+
+@bp.route("/announcements")
+def view_announcements():
+    role = get_role()
+    # With the real query, add .limit(RECENT_LIMIT) to it instead of slicing here.
+    announcements = visible_announcements(role)[:RECENT_LIMIT]
 
     return render_template("viewAnnouncements.html",
-                           role=role, read_ids=read_ids,
+                           role=role, read_ids=get_read_ids(),
                            announcements=[to_card(a) for a in announcements])
+
+
+# ---- The "See more" page (every announcement, with search and filters) ----
+# Filters come from the URL, e.g. /announcements/all?q=picture&source=school&read=unread
+@bp.route("/announcements/all")
+def view_all_announcements():
+    role = get_role()
+    read_ids = get_read_ids()
+
+    q = request.args.get("q", "").strip()
+    source = request.args.get("source", "all")   # "all", "school" or "teacher"
+    read = request.args.get("read", "all")       # "all" or "unread" (parents only)
+
+    cards = [to_card(a) for a in visible_announcements(role)]
+    total = len(cards)
+
+    if source in ("school", "teacher"):
+        cards = [c for c in cards if c["source"] == source]
+    if role == "parent" and read == "unread":
+        cards = [c for c in cards if c["id"] not in read_ids]
+    if q:
+        cards = [c for c in cards if q.lower() in f"{c['title']} {c['author']}".lower()]
+
+    return render_template("viewAllAnnouncements.html",
+                           role=role, read_ids=read_ids, announcements=cards, total=total,
+                           q=q, source=source, read=read)
 
 
 # ---- The single-announcement page (clicking a card goes here) ----
