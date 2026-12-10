@@ -46,10 +46,11 @@
       </p>
     </div>
     <div class="d-flex flex-column flex-sm-row gap-2">
-      {% if role != "admin" %}
-        <a href="/announcements/all" class="btn btn-outline-primary">See more</a>
-      {% endif %}
+      <a href="/announcements/all" class="btn btn-outline-primary">See more</a>
       {% if role in ["teacher", "admin"] %}
+        {# TODO: "/announcements/new" is a placeholder. Update it to match the
+           route of the send-announcement page once it's written (someone else
+           is building it), e.g. href="{{ url_for('blueprint_name.function_name') }}" #}
         <a href="/announcements/new" class="btn btn-primary">
           <i class="bi bi-plus-lg me-1"></i>Send announcement
         </a>
@@ -65,7 +66,7 @@
       {% set faded = role == "parent" and not unread %}
 
       <div class="col">
-        <a href="/announcements/{{ a.id }}"
+        <a href="{{ url_for('announcements.view_announcement', announcement_id=a.id, slug=a.slug) }}"
            class="card card-link h-100 text-decoration-none shadow-sm {{ 'text-body-secondary' if faded else 'text-body' }}">
           <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-2">
