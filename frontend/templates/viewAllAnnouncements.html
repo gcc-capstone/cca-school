@@ -92,7 +92,9 @@
         </small>
       </a>
     {% else %}
-      <div class="list-group-item text-body-secondary">No announcements match your filters.</div>
+      <div class="list-group-item text-body-secondary">
+        {{ "No announcements yet." if total == 0 else "No announcements match your filters." }}
+      </div>
     {% endfor %}
   </div>
 
