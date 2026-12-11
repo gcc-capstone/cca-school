@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Announcement sent | Pigeon Connect{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 50rem;">
+  <div class="card shadow-sm text-center">
+    <div class="card-body py-5">
+      <i class="bi bi-check-circle-fill text-success display-4"></i>
+      <h1 class="h4 mt-3">Announcement sent</h1>
+      <p class="mb-1 fw-semibold">{{ a.title }}</p>
+      <p class="text-body-secondary">Sent to: {{ audience }}</p>
+      {% if a.attachments %}
+        <p class="small text-body-secondary">
+          <i class="bi bi-paperclip"></i>
+          {{ a.attachments | length }} attachment{{ "s" if a.attachments | length > 1 }}
+        </p>
+      {% endif %}
+      <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 mt-3">
+        <a href="{{ url_for('announcements.view_announcements') }}" class="btn btn-primary">Back to announcements</a>
+        <a href="{{ url_for('compose.new_announcement') }}" class="btn btn-outline-secondary">Send another</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

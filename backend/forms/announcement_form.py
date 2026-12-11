@@ -34,7 +34,8 @@ def _int_or_none(value):
 
 
 class AnnouncementForm(FlaskForm):
-    title = StringField("Title", validators=[DataRequired(), Length(max=64)])
+    title = StringField("Title", filters=[lambda s: s.strip() if s else s],
+                        validators=[DataRequired(), Length(max=64)])
     event_date = DateField("Event date", default=date.today, validators=[DataRequired()])
 
     # A plain textarea, so the form works without JavaScript. The rich-text
