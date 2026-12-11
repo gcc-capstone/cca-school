@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Send announcement | Pigeon Connect{% endblock %}
+
+{# Shows a field's errors and returns nothing if it has none. Pair it with
+   the "is-invalid" class on the input so Bootstrap shows the red outline. #}
+{% macro errors(field) %}
+  {% for message in field.errors %}
+    <div class="invalid-feedback d-block">{{ message }}</div>
+  {% endfor %}
+{% endmacro %}
+
+{% macro invalid(field) %}{{ "is-invalid" if field.errors }}{% endmacro %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 50rem;">
+
+  <a href="{{ url_for('announcements.view_announcements') }}" class="btn btn-link px-0 mb-2 text-decoration-none">
+    <i class="bi bi-arrow-left me-1"></i>Back to announcements
+  </a>
+
+  <h1 class="h3 mb-1">Send announcement</h1>
+  <p class="text-body-secondary mb-4">
+    {{ "Send a message to families across the school." if is_admin
+       else "Send a message to the parents of your students." }}
+  </p>
+
+  {# enctype is required for file uploads: without it the browser sends only
+     the file names. novalidate leaves validation to the server's messages. #}
+  <form method="post" enctype="multipart/form-data" class="card shadow-sm" novalidate>
+    {{ form.hidden_tag() }}  {# the CSRF token #}
+
+    <div class="card-body">
+
+      <!-- ============ AUDIENCE ============ -->
+      <fieldset class="mb-3">
+        <legend class="form-label fw-semibold fs-6">{{ form.target.label.text }}</legend>
+        {% for option in form.target %}
+          <div class="form-check">
+            {{ option(class="form-check-input " ~ invalid(form.target)) }}
+            {{ option.label(class="form-check-label") }}
+          </div>
+        {% endfor %}
+        {{ errors(form.target) }}
+
+        {% if is_admin %}
+          <div class="mt-2 ps-4" id="grade-picker">
+            {% for grade in form.grades %}
+              <div class="form-check form-check-inline">
+                {{ grade(class="form-check-input") }}
+                {{ grade.label(class="form-check-label") }}
+              </div>
+            {% endfor %}
+            {{ errors(form.grades) }}
+          </div>
+        {% else %}
+          <div class="mt-2 ps-4" id="class-picker">
+            {{ form.class_id.label(class="visually-hidden") }}
+            {% if form.class_id.choices %}
+              {{ form.class_id(class="form-select " ~ invalid(form.class_id)) }}
+            {% else %}
+              <p class="small text-body-secondary mb-0">You aren't assigned to any classes yet.</p>
+            {% endif %}
+            {{ errors(form.class_id) }}
+          </div>
+        {% endif %}
+      </fieldset>
+
+      <!-- ============ TITLE + DATE ============ -->
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-md-8">
+          {{ form.title.label(class="form-label fw-semibold") }}
+          {{ form.title(class="form-control " ~ invalid(form.title), maxlength=64) }}
+          {{ errors(form.title) }}
+        </div>
+        <div class="col-12 col-md-4">
+          {{ form.event_date.label(class="form-label fw-semibold") }}
+          {{ form.event_date(class="form-control " ~ invalid(form.event_date)) }}
+          {{ errors(form.event_date) }}
+        </div>
+      </div>
+
+      <!-- ============ MESSAGE ============ -->
+      <div class="mb-3">
+        {{ form.content.label(class="form-label fw-semibold") }}
+        {# The rich-text editor script will replace this textarea. #}
+        {{ form.content(class="form-control " ~ invalid(form.content), rows=8) }}
+        {{ errors(form.content) }}
+      </div>
+
+      <!-- ============ ATTACHMENTS ============ -->
+      <div class="mb-3">
+        {{ form.attachments.label(class="form-label fw-semibold") }}
+        {# accept only filters the file picker; the server still checks every file. #}
+        {{ form.attachments(class="form-control " ~ invalid(form.attachments), accept=accept) }}
+        <div class="form-text">Up to {{ max_attachments }} files, {{ max_attachment_mb }} MB each. PDF, images, Word or Excel.</div>
+        {{ errors(form.attachments) }}
+      </div>
+    </div>
+
+    <div class="card-footer bg-transparent d-flex flex-column flex-sm-row justify-content-end gap-2">
+      <a href="{{ url_for('announcements.view_announcements') }}" class="btn btn-outline-secondary">Cancel</a>
+      <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i>Send announcement</button>
+    </div>
+  </form>
+
+</div>
+{% endblock %}

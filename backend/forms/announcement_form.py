@@ -1,8 +1,9 @@
 from collections.abc import Iterable
+from datetime import date
 
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileAllowed, FileSize, MultipleFileField
-from wtforms import DateField, HiddenField, RadioField, SelectField, SelectMultipleField, StringField
+from wtforms import DateField, RadioField, SelectField, SelectMultipleField, StringField, TextAreaField
 from wtforms.validators import DataRequired, InputRequired, Length, ValidationError
 from wtforms.widgets import CheckboxInput, ListWidget
 
@@ -34,11 +35,12 @@ def _int_or_none(value):
 
 class AnnouncementForm(FlaskForm):
     title = StringField("Title", validators=[DataRequired(), Length(max=64)])
-    event_date = DateField("Event date", validators=[DataRequired()])
+    event_date = DateField("Event date", default=date.today, validators=[DataRequired()])
 
-    # Filled in by the rich-text editor's script. The filter sanitizes it as soon
-    # as it's read, so form.content.data never holds the raw HTML.
-    content = HiddenField("Message", filters=[clean_html])
+    # A plain textarea, so the form works without JavaScript. The rich-text
+    # editor script replaces it and writes its HTML back into it. The filter
+    # sanitizes it as soon as it's read, so form.content.data is never raw HTML.
+    content = TextAreaField("Message", filters=[clean_html])
 
     # Choices are set per user in __init__. coerce turns the submitted string
     # back into the enum, so form.target.data is an AnnouncementTarget.
@@ -66,6 +68,10 @@ class AnnouncementForm(FlaskForm):
         super().__init__(*args, **kwargs)
         targets = ADMIN_TARGETS if is_admin else TEACHER_TARGETS
         self.target.choices = [(t.value, TARGET_LABELS[t]) for t in targets]
+        # Pre-select the broadest audience on a fresh form. Safe on POST too:
+        # InputRequired checks what was actually submitted, not this default.
+        if self.target.data is None:
+            self.target.data = targets[0]
         self.class_id.choices = [(c.id, c.name) for c in classes]
         self.grades.choices = list(GRADE_LABELS.items())
 
