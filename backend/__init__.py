@@ -42,6 +42,13 @@ def create_app() -> Flask:
     # Reject oversized uploads (413) before reading them. See backend/uploads.py.
     app.config["MAX_CONTENT_LENGTH"] = MAX_REQUEST_BYTES
 
+    # Uploaded attachments: outside static/, so they're only served through a
+    # route that can check permissions. Override with UPLOAD_FOLDER in production.
+    app.config["UPLOAD_FOLDER"] = os.environ.get(
+        "UPLOAD_FOLDER", str(Path(app.instance_path) / "uploads")
+    )
+    Path(app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
+
     db.init_app(app)
     csrf.init_app(app)
     init_auth(app)
