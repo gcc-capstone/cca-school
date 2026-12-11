@@ -1,0 +1,1 @@
+var n=document.querySelectorAll('input[type="radio"][name="target"]'),c=document.querySelectorAll("fieldset[data-show-for-target]");function a(){for(let e of n)if(e.checked)return e.value;return null}function r(){let e=a();for(let t of c){let o=t.dataset.showForTarget===e;t.hidden=!o,t.disabled=!o}}for(let e of n)e.addEventListener("change",r);r();

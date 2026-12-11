@@ -44,7 +44,10 @@
         {{ errors(form.target) }}
 
         {% if is_admin %}
-          <div class="mt-2 ps-4" id="grade-picker">
+          {# data-show-for-target: createAnnouncement.ts shows this only while that
+             target is selected (and disables it otherwise, so it isn't submitted). #}
+          <fieldset class="mt-2 ps-4" data-show-for-target="specific_grades">
+            <legend class="visually-hidden">{{ form.grades.label.text }}</legend>
             {% for grade in form.grades %}
               <div class="form-check form-check-inline">
                 {{ grade(class="form-check-input") }}
@@ -52,9 +55,9 @@
               </div>
             {% endfor %}
             {{ errors(form.grades) }}
-          </div>
+          </fieldset>
         {% else %}
-          <div class="mt-2 ps-4" id="class-picker">
+          <fieldset class="mt-2 ps-4" data-show-for-target="specific_class">
             {{ form.class_id.label(class="visually-hidden") }}
             {% if form.class_id.choices %}
               {{ form.class_id(class="form-select " ~ invalid(form.class_id)) }}
@@ -62,7 +65,7 @@
               <p class="small text-body-secondary mb-0">You aren't assigned to any classes yet.</p>
             {% endif %}
             {{ errors(form.class_id) }}
-          </div>
+          </fieldset>
         {% endif %}
       </fieldset>
 
@@ -105,4 +108,8 @@
   </form>
 
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/createAnnouncement.js') }}"></script>
 {% endblock %}
