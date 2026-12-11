@@ -1,0 +1,70 @@
+from collections.abc import Iterable
+
+from flask_wtf import FlaskForm
+from wtforms import DateField, HiddenField, RadioField, SelectField, SelectMultipleField, StringField
+from wtforms.validators import DataRequired, InputRequired, Length, ValidationError
+from wtforms.widgets import CheckboxInput, ListWidget
+
+from ..models.announcement_models import AnnouncementTarget
+from ..models.class_models import SchoolClass
+from ..models.grades import GRADE_LABELS
+
+# Who each role may send to, and how each choice is worded on the form.
+ADMIN_TARGETS = (AnnouncementTarget.ALL_SCHOOL, AnnouncementTarget.SPECIFIC_GRADES)
+TEACHER_TARGETS = (AnnouncementTarget.ALL_TEACHER_CLASSES, AnnouncementTarget.SPECIFIC_CLASS)
+TARGET_LABELS = {
+    AnnouncementTarget.ALL_SCHOOL: "Everyone",
+    AnnouncementTarget.SPECIFIC_GRADES: "Specific grades",
+    AnnouncementTarget.ALL_TEACHER_CLASSES: "All of my classes",
+    AnnouncementTarget.SPECIFIC_CLASS: "One of my classes",
+}
+
+
+def _int_or_none(value):
+    """Coerce for the class picker: an empty or junk value becomes None instead of an error,
+    so the field only complains when a class is actually needed (see validate_class_id)."""
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+class AnnouncementForm(FlaskForm):
+    title = StringField("Title", validators=[DataRequired(), Length(max=64)])
+    event_date = DateField("Event date", validators=[DataRequired()])
+
+    # Filled in by the rich-text editor's script. Sanitized before saving.
+    content = HiddenField("Message", validators=[DataRequired(message="Write a message.")])
+
+    # Choices are set per user in __init__. coerce turns the submitted string
+    # back into the enum, so form.target.data is an AnnouncementTarget.
+    target = RadioField("Who should receive this?", coerce=AnnouncementTarget,
+                        validators=[InputRequired(message="Choose who should receive this.")])
+
+    # Only required for some targets, so the built-in "must be one of the choices"
+    # check is off and validate_class_id() does it instead.
+    class_id = SelectField("Class", coerce=_int_or_none, validate_choice=False)
+
+    # An empty list passes the built-in choice check, so it stays on: any grade
+    # outside GRADE_LABELS is rejected. validate_grades() requires at least one.
+    grades = SelectMultipleField("Grades", coerce=int,
+                                 widget=ListWidget(prefix_label=False), option_widget=CheckboxInput())
+
+    def __init__(self, *args, is_admin: bool, classes: Iterable[SchoolClass], **kwargs):
+        super().__init__(*args, **kwargs)
+        targets = ADMIN_TARGETS if is_admin else TEACHER_TARGETS
+        self.target.choices = [(t.value, TARGET_LABELS[t]) for t in targets]
+        self.class_id.choices = [(c.id, c.name) for c in classes]
+        self.grades.choices = list(GRADE_LABELS.items())
+
+    # WTForms runs validate_<fieldname> methods automatically, after the field's own validators.
+    def validate_class_id(self, field):
+        if self.target.data != AnnouncementTarget.SPECIFIC_CLASS:
+            return
+        allowed = {value for value, _label in self.class_id.choices}
+        if field.data not in allowed:
+            raise ValidationError("Choose one of your classes.")
+
+    def validate_grades(self, field):
+        if self.target.data == AnnouncementTarget.SPECIFIC_GRADES and not field.data:
+            raise ValidationError("Choose at least one grade.")
