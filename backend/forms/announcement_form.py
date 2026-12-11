@@ -9,6 +9,7 @@ from wtforms.widgets import CheckboxInput, ListWidget
 from ..models.announcement_models import AnnouncementTarget
 from ..models.class_models import SchoolClass
 from ..models.grades import GRADE_LABELS
+from ..sanitize import clean_html, html_has_text
 from ..uploads import ALLOWED_EXTENSIONS, MAX_ATTACHMENT_BYTES, MAX_ATTACHMENTS
 
 # Who each role may send to, and how each choice is worded on the form.
@@ -35,8 +36,9 @@ class AnnouncementForm(FlaskForm):
     title = StringField("Title", validators=[DataRequired(), Length(max=64)])
     event_date = DateField("Event date", validators=[DataRequired()])
 
-    # Filled in by the rich-text editor's script. Sanitized before saving.
-    content = HiddenField("Message", validators=[DataRequired(message="Write a message.")])
+    # Filled in by the rich-text editor's script. The filter sanitizes it as soon
+    # as it's read, so form.content.data never holds the raw HTML.
+    content = HiddenField("Message", filters=[clean_html])
 
     # Choices are set per user in __init__. coerce turns the submitted string
     # back into the enum, so form.target.data is an AnnouncementTarget.
@@ -68,6 +70,10 @@ class AnnouncementForm(FlaskForm):
         self.grades.choices = list(GRADE_LABELS.items())
 
     # WTForms runs validate_<fieldname> methods automatically, after the field's own validators.
+    def validate_content(self, field):
+        if not html_has_text(field.data):
+            raise ValidationError("Write a message.")
+
     def validate_class_id(self, field):
         if self.target.data != AnnouncementTarget.SPECIFIC_CLASS:
             return
