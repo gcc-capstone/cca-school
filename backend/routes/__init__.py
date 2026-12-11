@@ -7,9 +7,11 @@ To add a page group: create backend/routes/somethingBP.py that defines
 from flask import Flask
 
 from .mainBP import bp as main_bp
+from .viewAnnouncements import bp as announcements_bp
 
 BLUEPRINTS = (
     main_bp,
+    announcements_bp,
 )
 
 
