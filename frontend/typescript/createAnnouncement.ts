@@ -1,5 +1,12 @@
-// Send-announcement page: show only the audience options that apply.
-//
+// Send-announcement page: the rich-text editor, and showing only the
+// audience options that apply.
+
+import { enhanceTextarea } from "./lib/richTextEditor";
+
+const message = document.querySelector<HTMLTextAreaElement>("textarea[data-rich-text]");
+if (message) enhanceTextarea(message);
+
+// ---- Audience options ----
 // Any <fieldset data-show-for-target="X"> is shown while the "target" radio
 // with value X is selected, and hidden + disabled otherwise. Disabled inputs
 // aren't submitted, so a class picked and then abandoned isn't sent.

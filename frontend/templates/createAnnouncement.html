@@ -86,8 +86,9 @@
       <!-- ============ MESSAGE ============ -->
       <div class="mb-3">
         {{ form.content.label(class="form-label fw-semibold") }}
-        {# The rich-text editor script will replace this textarea. #}
-        {{ form.content(class="form-control " ~ invalid(form.content), rows=8) }}
+        {# data-rich-text: createAnnouncement.ts hides this and shows a rich-text
+           editor that writes its HTML back here. Without JS it's a plain textarea. #}
+        {{ form.content(class="form-control " ~ invalid(form.content), rows=8, data_rich_text=True) }}
         {{ errors(form.content) }}
       </div>
 
