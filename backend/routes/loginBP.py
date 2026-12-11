@@ -36,6 +36,11 @@ def login():
 
     return render_template("login.html", form=form)
 
+@bp.get("/test-login")
+@login_required
+def login_test():
+    return "You are currrently logged in as "+current_user.email
+
 @bp.post("/logout")
 @login_required
 def logout():
