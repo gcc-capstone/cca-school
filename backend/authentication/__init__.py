@@ -1,21 +1,26 @@
-from flask import Flask, render_template, url_for, redirect
-from flask import request, flash
-from flask_login import (
-    LoginManager, login_required, login_user, logout_user
-)
-from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy.exc import IntegrityError
+from flask import Flask, current_app
+from flask_login import LoginManager
 
+from ..extensions import db
+from ..models.user_models import User
 from hashing import PasswordHasher
 
-def get_hasher(pepper_key: bytes):
-    pwd_hasher = PasswordHasher(pepper_key)
 
-def login_manager(app: Flask):
-    login_manager = LoginManager()
+# Create the login manager once at runtime
+login_manager = LoginManager()
+login_manager.login_view = "auth.login" # pyright: ignore[reportAttributeAccessIssue]
+login_manager.login_message = "Please log in to access this page"
+login_manager.login_message_category = "warning"
+login_manager.session_protection = "strong"
+
+@login_manager.user_loader
+def load_user(user_id: str) -> User | None:
+    """Turns the user_id into a User if the id is valid"""
+    return db.session.get(User, int(user_id))
+
+def init_auth(app: Flask) -> None:
     login_manager.init_app(app)
-    login_manager.session_protection = "strong"
+    app.extensions["password_hasher"] = PasswordHasher(app.config["Pepper"])
 
-    @login_manager.user_loader
-    def load_user(uid: str) -> User|None:
-        return get_user(uid=int(uid))
+def get_hasher() -> PasswordHasher:
+    return current_app.extensions["password_hasher"]
