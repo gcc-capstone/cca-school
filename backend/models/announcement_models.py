@@ -6,11 +6,13 @@ from sqlalchemy import (
     Enum as SQLAlchemyEnum,
     ForeignKey,
     Integer,
+    SmallInteger,
     String,
     Text
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from datetime import date
+from .grades import MAX_GRADE, MIN_GRADE
 
 class AnnouncementTarget(Enum):
     ALL_SCHOOL = "all_school"
@@ -45,6 +47,25 @@ class Announcement(db.Model):
 
     attachments: Mapped[list["Attachment"]] = relationship("Attachment", back_populates="announcement",
         cascade="all, delete-orphan")
+
+    # Only used when target is SPECIFIC_GRADES. A check constraint can't enforce
+    # that (it only sees one row of one table), so the form validates it.
+    grades: Mapped[list["AnnouncementGrade"]] = relationship("AnnouncementGrade",
+        back_populates="announcement",
+        cascade="all, delete-orphan",
+        order_by="AnnouncementGrade.grade")
+
+
+class AnnouncementGrade(db.Model):
+    """One grade an announcement is sent to (see models/grades.py for the numbering)."""
+    __tablename__ = 'announcement_grades'
+    announcement_id: Mapped[int] = mapped_column(ForeignKey("announcements.id"), primary_key=True)
+    grade: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
+    announcement: Mapped["Announcement"] = relationship("Announcement", back_populates="grades")
+
+    __table_args__ = (
+        CheckConstraint(f"grade BETWEEN {MIN_GRADE} AND {MAX_GRADE}", name="ck_announcement_grade_range"),
+    )
 
 
 class Attachment(db.Model):
