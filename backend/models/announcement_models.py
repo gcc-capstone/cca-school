@@ -1,6 +1,7 @@
 from ..extensions import db
 from enum import Enum
 from sqlalchemy import (
+    CheckConstraint,
     Date,
     Enum as SQLAlchemyEnum,
     ForeignKey,
@@ -29,6 +30,18 @@ class Announcement(db.Model):
     author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
     target: Mapped[AnnouncementTarget] = mapped_column(SQLAlchemyEnum(AnnouncementTarget))
     author: Mapped["User"] = relationship("User", back_populates="announcements")
+
+    # Only set when target is SPECIFIC_CLASS (enforced by the check constraint below).
+    class_id: Mapped[int | None] = mapped_column(ForeignKey("classes.id"), nullable=True, index=True)
+    school_class: Mapped["SchoolClass | None"] = relationship("SchoolClass")
+
+    __table_args__ = (
+        # SQLAlchemy stores the enum's *name* (SPECIFIC_CLASS), not its value.
+        CheckConstraint(
+            "(target = 'SPECIFIC_CLASS') = (class_id IS NOT NULL)",
+            name="ck_announcement_class_matches_target",
+        ),
+    )
 
     attachments: Mapped[list["Attachment"]] = relationship("Attachment", back_populates="announcement",
         cascade="all, delete-orphan")
