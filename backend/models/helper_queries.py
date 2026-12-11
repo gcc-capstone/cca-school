@@ -1,10 +1,10 @@
-from extensions import db
+from ..extensions import db
 
 from datetime import date
-from user_models import User, UserRole
-from student_models import Student, ParentStudent, TransportationOverride, TransportationSchedule
-from class_models import ClassStudent, SchoolClass, TeacherClass
-from announcement_models import Announcement
+from .user_models import User, UserRole
+from .student_models import Student, ParentStudent, TransportationOverride, TransportationSchedule
+from .class_models import ClassStudent, SchoolClass, TeacherClass
+from .announcement_models import Announcement
 
 
 #User helper database queries

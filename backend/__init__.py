@@ -9,6 +9,7 @@ from flask import Flask
 from .extensions import csrf, db
 from .keys import ensure_pepper, ensure_secret_key
 from .routes import register_routes
+from .authentication import init_auth
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
@@ -39,6 +40,7 @@ def create_app() -> Flask:
 
     db.init_app(app)
     csrf.init_app(app)
+    init_auth(app)
 
     @app.context_processor
     def inject_globals():
