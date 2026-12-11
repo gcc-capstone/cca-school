@@ -1,4 +1,4 @@
-from extensions import db
+from ..extensions import db
 from enum import Enum
 from sqlalchemy import (
     Date,
@@ -28,7 +28,7 @@ class Announcement(db.Model):
 
     author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
     target: Mapped[AnnouncementTarget] = mapped_column(SQLAlchemyEnum(AnnouncementTarget))
-    author_id: Mapped["User"] = relationship("User", back_populates="announcements")
+    author: Mapped["User"] = relationship("User", back_populates="announcements")
 
     attachment: Mapped["Attachment | None"] = relationship("Attachment", back_populates="announcement",
         cascade="all, delete-orphan",

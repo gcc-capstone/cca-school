@@ -1,4 +1,4 @@
-from extensions import db
+from ..extensions import db
 from enum import Enum
 from flask_login import UserMixin
 from sqlalchemy import Boolean, Enum as SQLAlchemyEnum, Integer, String

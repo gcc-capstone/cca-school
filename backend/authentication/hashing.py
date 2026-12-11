@@ -2,6 +2,7 @@ import base64
 from cryptography.fernet import Fernet, InvalidToken
 from pwdlib import PasswordHash
 from pwdlib.hashers.argon2 import Argon2Hasher
+from pwdlib.exceptions import UnknownHashError, HashVerificationError
 
 class PasswordHasher():
 
@@ -19,6 +20,6 @@ class PasswordHasher():
         """Check to see if the entered password matches the stored password"""
         try:
             argonHash = self._fernet.decrypt(hashedPassword.encode()).decode()
-        except InvalidToken:
+        except InvalidToken, UnknownHashError, HashVerificationError:
             return False
         return self._argon.verify(pwd, argonHash)

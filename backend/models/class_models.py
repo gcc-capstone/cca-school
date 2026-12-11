@@ -1,5 +1,5 @@
-from extensions import db
-from sqlalchemy import Boolean, Enum as SQLAlchemyEnum, Integer, String
+from ..extensions import db
+from sqlalchemy import Boolean, Enum as SQLAlchemyEnum, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 
@@ -28,3 +28,6 @@ class TeacherClass(db.Model):
     __tablename__ = 'teacher_classes'
     teacher_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
     class_id: Mapped[int] = mapped_column(ForeignKey("classes.id"), primary_key=True)
+
+    teacher: Mapped["User"] = relationship("User", back_populates="teaching_classes")
+    school_class: Mapped["SchoolClass"] = relationship("SchoolClass", back_populates="teachers")

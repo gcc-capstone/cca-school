@@ -3,7 +3,7 @@ from flask_login import LoginManager
 
 from ..extensions import db
 from ..models.user_models import User
-from hashing import PasswordHasher
+from .hashing import PasswordHasher
 
 
 # Create the login manager once at runtime
@@ -20,7 +20,7 @@ def load_user(user_id: str) -> User | None:
 
 def init_auth(app: Flask) -> None:
     login_manager.init_app(app)
-    app.extensions["password_hasher"] = PasswordHasher(app.config["Pepper"])
+    app.extensions["password_hasher"] = PasswordHasher(app.config["PEPPER"])
 
 def get_hasher() -> PasswordHasher:
     return current_app.extensions["password_hasher"]

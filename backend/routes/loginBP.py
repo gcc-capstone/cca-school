@@ -30,7 +30,7 @@ def login():
             valid = get_hasher().checkPassword(password, user.password_hash)
 
         if valid and login_user(user, remember=form.remember.data):
-            return(_safe_next(request.args.get("next")))
+            return redirect(_safe_next(request.args.get("next")))
 
         flash("Invalid email or password", "error")
 

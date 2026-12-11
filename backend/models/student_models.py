@@ -1,4 +1,4 @@
-from extensions import db
+from ..extensions import db
 from enum import Enum
 from sqlalchemy import Date, Enum as SQLAlchemyEnum, Integer, String, UniqueConstraint, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -40,14 +40,14 @@ class TransportationSchedule(db.Model):
     student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), nullable=False)
     transportation_type: Mapped[TransportationType] = mapped_column(SQLAlchemyEnum(TransportationType), nullable=False)
     week_day: Mapped[WeekDay] = mapped_column(SQLAlchemyEnum(WeekDay), nullable=False)
-    student: Mapped["Student"] = relationship("Student", back_populates="transportation_schedules", nullable=False)
+    student: Mapped["Student"] = relationship("Student", back_populates="transportation_schedules")
 
     __table_args__ = (
         UniqueConstraint(
             "student_id",
             "week_day",
             name="unique_student_weekday"
-        )
+        ),
     )
 
 class TransportationOverride(db.Model):
@@ -56,7 +56,7 @@ class TransportationOverride(db.Model):
     student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), nullable=False)
     date: Mapped[date] = mapped_column(Date, nullable=False)
     transportation_type: Mapped[TransportationType] = mapped_column(SQLAlchemyEnum(TransportationType), nullable=False)
-    student: Mapped["Student"] = relationship("Student", back_populates="transportation_overrides", nullable=False)
+    student: Mapped["Student"] = relationship("Student", back_populates="transportation_overrides")
 
     
     __table_args__ = (
@@ -64,7 +64,7 @@ class TransportationOverride(db.Model):
             "student_id",
             "date",
             name="unique_student_override_date"
-        )
+        ),
     )
 
 class ParentStudent(db.Model):
