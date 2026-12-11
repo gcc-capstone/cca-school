@@ -9,6 +9,7 @@ from flask import Flask
 from .extensions import csrf, db
 from .keys import ensure_pepper, ensure_secret_key
 from .routes import register_routes
+from .uploads import MAX_REQUEST_BYTES
 from .authentication import init_auth
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +38,9 @@ def create_app() -> Flask:
 
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+    # Reject oversized uploads (413) before reading them. See backend/uploads.py.
+    app.config["MAX_CONTENT_LENGTH"] = MAX_REQUEST_BYTES
 
     db.init_app(app)
     csrf.init_app(app)

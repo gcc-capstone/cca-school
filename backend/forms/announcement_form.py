@@ -1,6 +1,7 @@
 from collections.abc import Iterable
 
 from flask_wtf import FlaskForm
+from flask_wtf.file import FileAllowed, FileSize, MultipleFileField
 from wtforms import DateField, HiddenField, RadioField, SelectField, SelectMultipleField, StringField
 from wtforms.validators import DataRequired, InputRequired, Length, ValidationError
 from wtforms.widgets import CheckboxInput, ListWidget
@@ -8,6 +9,7 @@ from wtforms.widgets import CheckboxInput, ListWidget
 from ..models.announcement_models import AnnouncementTarget
 from ..models.class_models import SchoolClass
 from ..models.grades import GRADE_LABELS
+from ..uploads import ALLOWED_EXTENSIONS, MAX_ATTACHMENT_BYTES, MAX_ATTACHMENTS
 
 # Who each role may send to, and how each choice is worded on the form.
 ADMIN_TARGETS = (AnnouncementTarget.ALL_SCHOOL, AnnouncementTarget.SPECIFIC_GRADES)
@@ -50,6 +52,14 @@ class AnnouncementForm(FlaskForm):
     grades = SelectMultipleField("Grades", coerce=int,
                                  widget=ListWidget(prefix_label=False), option_widget=CheckboxInput())
 
+    # Optional. Empty file inputs are dropped, so data is a list of FileStorage or None.
+    attachments = MultipleFileField("Attachments", validators=[
+        FileAllowed(ALLOWED_EXTENSIONS,
+                    message=f"Allowed file types: {', '.join(ALLOWED_EXTENSIONS)}."),
+        FileSize(MAX_ATTACHMENT_BYTES,
+                 message=f"Each file must be {MAX_ATTACHMENT_BYTES // (1024 * 1024)} MB or smaller."),
+    ])
+
     def __init__(self, *args, is_admin: bool, classes: Iterable[SchoolClass], **kwargs):
         super().__init__(*args, **kwargs)
         targets = ADMIN_TARGETS if is_admin else TEACHER_TARGETS
@@ -68,3 +78,7 @@ class AnnouncementForm(FlaskForm):
     def validate_grades(self, field):
         if self.target.data == AnnouncementTarget.SPECIFIC_GRADES and not field.data:
             raise ValidationError("Choose at least one grade.")
+
+    def validate_attachments(self, field):
+        if field.data and len(field.data) > MAX_ATTACHMENTS:
+            raise ValidationError(f"You can attach up to {MAX_ATTACHMENTS} files.")
