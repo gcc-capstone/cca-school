@@ -30,9 +30,8 @@ class Announcement(db.Model):
     target: Mapped[AnnouncementTarget] = mapped_column(SQLAlchemyEnum(AnnouncementTarget))
     author: Mapped["User"] = relationship("User", back_populates="announcements")
 
-    attachment: Mapped["Attachment | None"] = relationship("Attachment", back_populates="announcement",
-        cascade="all, delete-orphan",
-        uselist=False)
+    attachments: Mapped[list["Attachment"]] = relationship("Attachment", back_populates="announcement",
+        cascade="all, delete-orphan")
 
 
 class Attachment(db.Model):
@@ -42,6 +41,6 @@ class Attachment(db.Model):
     file_path: Mapped[str] = mapped_column(String(255), nullable=False)
     size: Mapped[int] = mapped_column(Integer, nullable=False)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
-    announcement_id: Mapped[int] = mapped_column(ForeignKey("announcements.id"), nullable=False, unique=True)
-    announcement: Mapped["Announcement"] = relationship("Announcement", back_populates="attachment")
+    announcement_id: Mapped[int] = mapped_column(ForeignKey("announcements.id"), nullable=False, index=True)
+    announcement: Mapped["Announcement"] = relationship("Announcement", back_populates="attachments")
     
