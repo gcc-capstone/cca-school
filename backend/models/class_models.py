@@ -6,6 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 class SchoolClass(db.Model):
     __tablename__ = 'classes'
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(64), nullable=False)
 
     students: Mapped[list["ClassStudent"]] = relationship("ClassStudent", 
         back_populates="school_class",

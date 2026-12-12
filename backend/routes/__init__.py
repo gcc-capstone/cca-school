@@ -9,11 +9,13 @@ from flask import Flask
 from .mainBP import bp as main_bp
 from .viewAnnouncements import bp as announcements_bp
 from .loginBP import bp as auth_bp
+from .createAnnouncement import bp as compose_bp
 
 BLUEPRINTS = (
     main_bp,
     announcements_bp,
-    auth_bp
+    auth_bp,
+    compose_bp,
 )
 
 

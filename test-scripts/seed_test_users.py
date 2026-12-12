@@ -32,6 +32,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from backend import create_app  # noqa: E402
 from backend.authentication import get_hasher  # noqa: E402
 from backend.extensions import db  # noqa: E402
+from backend.models.class_models import SchoolClass, TeacherClass  # noqa: E402
 from backend.models.user_models import User, UserRole  # noqa: E402
 
 
@@ -77,6 +78,15 @@ TEST_USERS = [
 ]
 
 
+# Classes for the create-announcement form. The teacher teaches the first two;
+# "Art 8" belongs to nobody, for checking that teachers can't post to it.
+TEST_CLASSES = [
+    {"name": "Math 6", "teacher": "teacher@example.com"},
+    {"name": "Science 6", "teacher": "teacher@example.com"},
+    {"name": "Art 8", "teacher": None},
+]
+
+
 def main() -> None:
     if os.environ.get("DATABASE_URL") and "--force" not in sys.argv:
         sys.exit(
@@ -110,6 +120,17 @@ def main() -> None:
         for data in TEST_USERS:
             status = "" if data.get("is_active", True) else "  (inactive)"
             print(f"  {data['role'].value:<14} {data['email']:<26} {data['password']}{status}")
+
+        for data in TEST_CLASSES:
+            school_class = SchoolClass(name=data["name"])
+            if data["teacher"]:
+                teacher = db.session.scalar(db.select(User).filter_by(email=data["teacher"]))
+                school_class.teachers.append(TeacherClass(teacher=teacher))
+            db.session.add(school_class)
+        db.session.commit()
+        print(f"Added {len(TEST_CLASSES)} classes:")
+        for data in TEST_CLASSES:
+            print(f"  {data['name']:<14} taught by {data['teacher'] or '(nobody)'}")
 
 
 if __name__ == "__main__":

@@ -1,15 +1,18 @@
 from ..extensions import db
 from enum import Enum
 from sqlalchemy import (
+    CheckConstraint,
     Date,
     Enum as SQLAlchemyEnum,
     ForeignKey,
     Integer,
+    SmallInteger,
     String,
     Text
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from datetime import date
+from .grades import MAX_GRADE, MIN_GRADE
 
 class AnnouncementTarget(Enum):
     ALL_SCHOOL = "all_school"
@@ -30,9 +33,39 @@ class Announcement(db.Model):
     target: Mapped[AnnouncementTarget] = mapped_column(SQLAlchemyEnum(AnnouncementTarget))
     author: Mapped["User"] = relationship("User", back_populates="announcements")
 
-    attachment: Mapped["Attachment | None"] = relationship("Attachment", back_populates="announcement",
+    # Only set when target is SPECIFIC_CLASS (enforced by the check constraint below).
+    class_id: Mapped[int | None] = mapped_column(ForeignKey("classes.id"), nullable=True, index=True)
+    school_class: Mapped["SchoolClass | None"] = relationship("SchoolClass")
+
+    __table_args__ = (
+        # SQLAlchemy stores the enum's *name* (SPECIFIC_CLASS), not its value.
+        CheckConstraint(
+            "(target = 'SPECIFIC_CLASS') = (class_id IS NOT NULL)",
+            name="ck_announcement_class_matches_target",
+        ),
+    )
+
+    attachments: Mapped[list["Attachment"]] = relationship("Attachment", back_populates="announcement",
+        cascade="all, delete-orphan")
+
+    # Only used when target is SPECIFIC_GRADES. A check constraint can't enforce
+    # that (it only sees one row of one table), so the form validates it.
+    grades: Mapped[list["AnnouncementGrade"]] = relationship("AnnouncementGrade",
+        back_populates="announcement",
         cascade="all, delete-orphan",
-        uselist=False)
+        order_by="AnnouncementGrade.grade")
+
+
+class AnnouncementGrade(db.Model):
+    """One grade an announcement is sent to (see models/grades.py for the numbering)."""
+    __tablename__ = 'announcement_grades'
+    announcement_id: Mapped[int] = mapped_column(ForeignKey("announcements.id"), primary_key=True)
+    grade: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
+    announcement: Mapped["Announcement"] = relationship("Announcement", back_populates="grades")
+
+    __table_args__ = (
+        CheckConstraint(f"grade BETWEEN {MIN_GRADE} AND {MAX_GRADE}", name="ck_announcement_grade_range"),
+    )
 
 
 class Attachment(db.Model):
@@ -42,6 +75,6 @@ class Attachment(db.Model):
     file_path: Mapped[str] = mapped_column(String(255), nullable=False)
     size: Mapped[int] = mapped_column(Integer, nullable=False)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
-    announcement_id: Mapped[int] = mapped_column(ForeignKey("announcements.id"), nullable=False, unique=True)
-    announcement: Mapped["Announcement"] = relationship("Announcement", back_populates="attachment")
+    announcement_id: Mapped[int] = mapped_column(ForeignKey("announcements.id"), nullable=False, index=True)
+    announcement: Mapped["Announcement"] = relationship("Announcement", back_populates="attachments")
     
