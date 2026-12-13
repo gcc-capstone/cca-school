@@ -28,6 +28,22 @@ CREATABLE_ROLES = {
     UserRole.ADMINISTRATOR: (UserRole.TEACHER, UserRole.PARENT),
 }
 
+# Order of roles on the list pages: SuperAdmins above Administrators on the admin list
+ROLE_ORDER = {UserRole.SUPERADMIN: 0, UserRole.ADMINISTRATOR: 1, UserRole.TEACHER: 2, UserRole.PARENT: 3}
+
+
+def can_manage(actor: User, target: User) -> bool:
+    """Whether actor may deactivate or reactivate target. Both actions use the same rules:
+    nobody can change their own account, SuperAdmins can change anyone else, and
+    Administrators can change only Teachers and Parents."""
+    if actor.id == target.id:
+        return False
+    if actor.role == UserRole.SUPERADMIN:
+        return True
+    if actor.role == UserRole.ADMINISTRATOR:
+        return target.role in (UserRole.TEACHER, UserRole.PARENT)
+    return False
+
 
 @bp.before_request
 def admins_only():
@@ -71,7 +87,40 @@ def list_users():
     users = db.session.scalars(
         select(User).where(User.role.in_(roles)).order_by(User.full_name)
     ).all()
-    return render_template("listUsers.html", key=key, users=users)
+    # Sorting keeps the name order within each role, so SuperAdmins come first, A to Z
+    users = sorted(users, key=lambda u: ROLE_ORDER[u.role])
+    return render_template("listUsers.html", key=key, users=users, can_manage=can_manage)
+
+
+def set_active(user_id: int, active: bool):
+    """Deactivate (soft delete) or reactivate a user, then go back to their list."""
+    user = db.get_or_404(User, user_id)
+    if not can_manage(current_user, user):
+        if user.id == current_user.id:
+            flash("You can't delete or reinstate your own account.", "error")
+        else:
+            flash("Only superadmins can delete or reinstate IT administration accounts.", "error")
+        return redirect(url_for("users.list_users", key=LIST_KEY[user.role]), code=303)
+
+    user.is_active = active
+    db.session.commit()
+    flash(f"{'Reactivated' if active else 'Deactivated'} {user.full_name}.", "success")
+    # Post/Redirect/Get: refreshing the list can't send the action again.
+    return redirect(url_for("users.list_users", key=LIST_KEY[user.role]), code=303)
+
+
+@bp.post("/users/<int:user_id>/deactivate")
+@login_required
+@roles_required(*CAN_MANAGE_USERS)
+def deactivate_user(user_id: int):
+    return set_active(user_id, False)
+
+
+@bp.post("/users/<int:user_id>/reactivate")
+@login_required
+@roles_required(*CAN_MANAGE_USERS)
+def reactivate_user(user_id: int):
+    return set_active(user_id, True)
 
 
 @bp.route("/users/new", methods=["GET", "POST"])
