@@ -1,4 +1,4 @@
-from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 from sqlalchemy import select
 
@@ -21,10 +21,11 @@ LIST_ROLES = {
 # The reverse: which list a user of each role appears on
 LIST_KEY = {role: key for key, roles in LIST_ROLES.items() for role in roles}
 
-# Which roles each kind of admin may create.
+# Which roles each kind of admin may create, in the order the dropdown shows them.
 # SuperAdmins: any role. Administrators: teachers and parents only.
+# Teacher comes first, so it's the default and nobody makes a SuperAdmin by accident.
 CREATABLE_ROLES = {
-    UserRole.SUPERADMIN: (UserRole.SUPERADMIN, UserRole.ADMINISTRATOR, UserRole.TEACHER, UserRole.PARENT),
+    UserRole.SUPERADMIN: (UserRole.TEACHER, UserRole.PARENT, UserRole.ADMINISTRATOR, UserRole.SUPERADMIN),
     UserRole.ADMINISTRATOR: (UserRole.TEACHER, UserRole.PARENT),
 }
 
@@ -82,7 +83,8 @@ def list_users():
     key = request.args.get("key", "")
     roles = LIST_ROLES.get(key)
     if roles is None:
-        abort(404)
+        # No ?key= (or one that isn't a list): send them to pick a list instead
+        return redirect(url_for("users.manage_users"))
 
     users = db.session.scalars(
         select(User).where(User.role.in_(roles)).order_by(User.full_name)
@@ -158,4 +160,9 @@ def add_user():
 
     # A failed POST shows the form again with its errors (422); a GET is a plain 200.
     status = 422 if form.is_submitted() else 200
-    return render_template("addUser.html", form=form), status
+    # Back and Cancel return to the list they came from, or to the manage page.
+    # Kept on POST too, because the form posts back to this same URL with its ?key=.
+    key = request.args.get("key", "")
+    back_url = (url_for("users.list_users", key=key) if key in LIST_ROLES
+                else url_for("users.manage_users"))
+    return render_template("addUser.html", form=form, back_url=back_url), status
