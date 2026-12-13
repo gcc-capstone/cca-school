@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Manage users | Pigeon Connect{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 50rem;">
+
+  <h1 class="h3 mb-1">Manage users</h1>
+  <p class="text-body-secondary mb-4">View, add and remove user accounts.</p>
+
+  <div class="d-grid gap-3 mb-4">
+    <a href="{{ url_for('users.list_users', key='teacher') }}" class="btn btn-outline-primary btn-lg text-start">
+      <i class="bi bi-person-video3 me-2"></i>Teacher List
+    </a>
+
+    <a href="{{ url_for('users.list_users', key='parent') }}" class="btn btn-outline-primary btn-lg text-start">
+      <i class="bi bi-people me-2"></i>Parent List
+    </a>
+
+    <div>
+      <a href="{{ url_for('users.list_users', key='admin') }}" class="btn btn-outline-primary btn-lg text-start w-100"
+         aria-describedby="admin-list-note">
+        <i class="bi bi-shield-lock me-2"></i>Admin List
+      </a>
+      <p id="admin-list-note" class="small text-body-secondary mt-1 mb-0">
+        Note: always viewable, but only superadmins can soft delete IT administration.
+      </p>
+    </div>
+  </div>
+
+  <a href="{{ url_for('users.add_user') }}" class="btn btn-primary btn-lg">
+    <i class="bi bi-person-plus me-2"></i>Add user
+  </a>
+
+</div>
+{% endblock %}
