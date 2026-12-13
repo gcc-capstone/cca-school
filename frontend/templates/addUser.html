@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Add user | Pigeon Connect{% endblock %}
+
+{# Shows a field's errors and returns nothing if it has none. Pair it with
+   the "is-invalid" class on the input so Bootstrap shows the red outline. #}
+{% macro errors(field) %}
+  {% for message in field.errors %}
+    <div class="invalid-feedback d-block">{{ message }}</div>
+  {% endfor %}
+{% endmacro %}
+
+{% macro invalid(field) %}{{ "is-invalid" if field.errors }}{% endmacro %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 40rem;">
+
+  <a href="{{ back_url }}" class="btn btn-link px-0 mb-2 text-decoration-none">
+    <i class="bi bi-arrow-left me-1"></i>Back
+  </a>
+
+  <h1 class="h3 mb-1">Add user</h1>
+  <p class="text-body-secondary mb-4">Create an account and give the person their starting password.</p>
+
+  {# No action attribute: posts back to the current URL, so ?key= is kept.
+     novalidate leaves validation to the server's messages. #}
+  <form method="post" class="card shadow-sm" novalidate>
+    {{ form.hidden_tag() }}  {# the CSRF token #}
+
+    <div class="card-body">
+
+      <div class="mb-3">
+        {{ form.full_name.label(class="form-label fw-semibold") }}
+        {{ form.full_name(class="form-control " ~ invalid(form.full_name), autocomplete="off") }}
+        {{ errors(form.full_name) }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.email.label(class="form-label fw-semibold") }}
+        {{ form.email(class="form-control " ~ invalid(form.email), autocomplete="off") }}
+        {{ errors(form.email) }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.phone.label(class="form-label fw-semibold") }}
+        {{ form.phone(class="form-control " ~ invalid(form.phone), autocomplete="off") }}
+        {{ errors(form.phone) }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.role.label(class="form-label fw-semibold") }}
+        {# The choices come from the server: all four roles for a SuperAdmin,
+           Teacher and Parent for an Administrator. #}
+        {{ form.role(class="form-select " ~ invalid(form.role)) }}
+        {{ errors(form.role) }}
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          {{ form.password.label(class="form-label fw-semibold") }}
+          {{ form.password(class="form-control " ~ invalid(form.password), autocomplete="new-password") }}
+          {{ errors(form.password) }}
+        </div>
+        <div class="col-12 col-md-6">
+          {{ form.confirm_password.label(class="form-label fw-semibold") }}
+          {{ form.confirm_password(class="form-control " ~ invalid(form.confirm_password), autocomplete="new-password") }}
+          {{ errors(form.confirm_password) }}
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card-footer bg-body d-flex justify-content-end gap-2">
+      <a href="{{ back_url }}" class="btn btn-outline-secondary">Cancel</a>
+      <button type="submit" class="btn btn-primary">
+        <i class="bi bi-person-plus me-1"></i>Add user
+      </button>
+    </div>
+  </form>
+
+</div>
+{% endblock %}
