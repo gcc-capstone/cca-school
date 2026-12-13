@@ -40,7 +40,7 @@ def admins_only():
     """
     if current_user.is_authenticated and current_user.role not in CAN_MANAGE_USERS:
         flash("You must be an admin or superadmin to access that page. If you have an "
-              "administration account please log out and sign into that account", "error")
+              "IT administration account please log out and sign into that account", "error")
         return redirect(url_for("main.index"))
 
 
