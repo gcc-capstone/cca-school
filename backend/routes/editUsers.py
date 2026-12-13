@@ -4,6 +4,7 @@ from sqlalchemy import select
 
 from ..authentication import get_hasher, roles_required
 from ..extensions import db
+from ..forms.user_form import UserForm
 from ..models.user_models import User, UserRole
 
 bp = Blueprint("users", __name__)
@@ -16,6 +17,22 @@ LIST_ROLES = {
     "teacher": (UserRole.TEACHER,),
     "parent": (UserRole.PARENT,),
 }
+
+# The reverse: which list a user of each role appears on
+LIST_KEY = {role: key for key, roles in LIST_ROLES.items() for role in roles}
+
+# Which roles each kind of admin may create.
+# SuperAdmins: any role. Administrators: teachers and parents only.
+CREATABLE_ROLES = {
+    UserRole.SUPERADMIN: (UserRole.SUPERADMIN, UserRole.ADMINISTRATOR, UserRole.TEACHER, UserRole.PARENT),
+    UserRole.ADMINISTRATOR: (UserRole.TEACHER, UserRole.PARENT),
+}
+
+
+def build_user_form() -> UserForm:
+    """The add-user form for the logged-in admin. GET and POST must both use this,
+    so the role choices, and therefore what the form accepts, match their permissions."""
+    return UserForm(roles=CREATABLE_ROLES[current_user.role])
 
 
 @bp.get("/users")
@@ -41,3 +58,40 @@ def list_users():
     ).all()
     return render_template("listUsers.html", key=key, users=users)
 
+
+@bp.route("/users/new", methods=["GET", "POST"])
+@login_required
+@roles_required(*CAN_MANAGE_USERS)
+def add_user():
+    """GET shows the add-user form; POST creates the user.
+
+    An optional ?key=admin|teacher|parent pre-selects the role, so an
+    "Add teacher" button on the teacher list can link straight here.
+    """
+    form = build_user_form()
+
+    if not form.is_submitted():
+        allowed = CREATABLE_ROLES[current_user.role]
+        preselect = [r for r in LIST_ROLES.get(request.args.get("key", ""), ()) if r in allowed]
+        if preselect:
+            form.role.data = preselect[0]  # for "admin", Administrator rather than SuperAdmin
+
+    # validate_on_submit() is False on GET, so a GET just shows the empty form.
+    if form.validate_on_submit():
+        user = User(
+            full_name=form.full_name.data,
+            email=form.email.data,  # already lowercased by the form's filter
+            phone=form.phone.data or None,
+            role=form.role.data,
+            password_hash=get_hasher().hash(form.password.data),
+            is_active=True,
+        )
+        db.session.add(user)
+        db.session.commit()
+        flash(f"Added {user.full_name} as {user.role.value}.", "success")
+        # Post/Redirect/Get: refreshing the next page can't create the user twice.
+        return redirect(url_for("users.list_users", key=LIST_KEY[user.role]), code=303)
+
+    # A failed POST shows the form again with its errors (422); a GET is a plain 200.
+    status = 422 if form.is_submitted() else 200
+    return render_template("addUser.html", form=form), status
