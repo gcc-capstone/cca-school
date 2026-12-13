@@ -29,6 +29,21 @@ CREATABLE_ROLES = {
 }
 
 
+@bp.before_request
+def admins_only():
+    """Runs before every route in this file, so all /users pages are covered,
+    including ones added later.
+
+    Logged-out visitors pass through here and @login_required sends them to log in.
+    Logged-in users who aren't admins go to the home page with a message,
+    instead of the bare 403 page that @roles_required would give them.
+    """
+    if current_user.is_authenticated and current_user.role not in CAN_MANAGE_USERS:
+        flash("You must be an admin or superadmin to access this page. If you have an "
+              "administration account please log out and sign into that account", "error")
+        return redirect(url_for("main.index"))
+
+
 def build_user_form() -> UserForm:
     """The add-user form for the logged-in admin. GET and POST must both use this,
     so the role choices, and therefore what the form accepts, match their permissions."""
