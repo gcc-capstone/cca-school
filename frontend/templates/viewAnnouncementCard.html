@@ -53,13 +53,7 @@
         <div class="row row-cols-1 row-cols-md-2 g-3">
           {% for img in images %}
             <figure class="col mb-0">
-              {# TODO: placeholder picture; swap for <img src="..."> once uploads exist #}
-              <svg viewBox="0 0 400 240" class="w-100 rounded border" role="img" aria-label="{{ img.name }}">
-                <rect width="400" height="240" fill="#e9eef5"/>
-                <circle cx="310" cy="70" r="26" fill="#f2806a" opacity="0.8"/>
-                <path d="M0 200l110-100 80 70 60-50 150 120v20H0z" fill="#9db4d1"/>
-                <path d="M0 220l90-60 90 50 80-40 140 60v10H0z" fill="#29528a" opacity="0.85"/>
-              </svg>
+              <img src="{{ img.url }}" alt="{{ img.name }}" class="w-100 rounded border" loading="lazy">
               <figcaption class="small text-body-secondary mt-1">{{ img.name }}</figcaption>
             </figure>
           {% endfor %}
@@ -70,8 +64,7 @@
         <h2 class="h6 mt-4">Files</h2>
         <div class="list-group">
           {% for f in files %}
-            {# TODO: "#" is a placeholder; point this at the file download route once it exists #}
-            <a href="#" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+            <a href="{{ f.url }}" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
               <i class="bi bi-file-earmark-pdf fs-4 text-accent"></i>
               <span class="flex-grow-1 text-break">
                 {{ f.name }}<br><small class="text-body-secondary">{{ f.size }}</small>

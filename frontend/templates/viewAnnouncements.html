@@ -50,7 +50,7 @@
     <!-- ============ ANNOUNCEMENT CARDS ============ -->
   <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
     {% for a in announcements %}
-      {% set unread = role == "parent" and a.id not in read_ids %}
+      {% set unread = role == "parent" and a.id not in read_ids %} {# if the role is parent and the announcement is unread then unread is true#}
       {% set faded = role == "parent" and not unread %}
 
       <div class="col">

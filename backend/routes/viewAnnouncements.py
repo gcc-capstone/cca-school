@@ -1,12 +1,15 @@
 import re
 
-from flask import Blueprint, abort, redirect, render_template, request, url_for
+from flask import (Blueprint, abort, current_app, redirect, render_template, request,
+                   send_from_directory, url_for)
 from flask_login import current_user, login_required
 from sqlalchemy import and_, or_
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
 
 from ..extensions import db
-from ..models.announcement_models import Announcement, AnnouncementTarget
+from ..models.announcement_models import (Announcement, AnnouncementRead, AnnouncementTarget,
+                                          Attachment)
 from ..models.class_models import ClassStudent, TeacherClass
 from ..models.grades import GRADE_LABELS
 from ..models.student_models import ParentStudent
@@ -66,7 +69,9 @@ def to_card(a):
         "author": a.author.full_name,
         "source": "school" if a.author.role in SCHOOL_ROLES else "teacher",
         "attachments": [
-            {"id": att.id, "name": att.name, "kind": att.kind, "size": format_size(att.size)}
+            {"id": att.id, "name": att.name, "kind": att.kind, "size": format_size(att.size),
+             "url": url_for("announcements.view_attachment",
+                            announcement_id=a.id, attachment_id=att.id)}
             for att in a.attachments
         ],
     }
@@ -98,8 +103,23 @@ def get_role():
 
 
 def get_read_ids():
-    """Ids of the announcements this parent has already opened."""
-    return {4, 5}          # TEMPORARY until read-tracking exists
+    """Ids of the announcements the logged-in user has already opened."""
+    stmt = (db.select(AnnouncementRead.announcement_id)
+              .where(AnnouncementRead.user_id == current_user.id))
+    return set(db.session.execute(stmt).scalars())
+
+
+def mark_read(announcement):
+    """Record that the logged-in user opened this announcement (once only)."""
+    if db.session.get(AnnouncementRead, (current_user.id, announcement.id)) is not None:
+        return
+    db.session.add(AnnouncementRead(user_id=current_user.id, announcement_id=announcement.id))
+    try:
+        db.session.commit()
+    except IntegrityError:
+        # The same page was opened twice at once and the other request saved
+        # it first. It's marked read either way.
+        db.session.rollback()
 
 
 def only_visible(stmt, role):
@@ -211,6 +231,33 @@ def view_announcement(announcement_id, slug=None):
         return redirect(url_for("announcements.view_announcement",
                                 announcement_id=announcement_id, slug=correct_slug), code=301)
 
-    # TODO: if the user is a parent, mark this announcement as read
+    # Only parents see unread dots, so only their reads are recorded.
+    if get_role() == "parent":
+        mark_read(announcement)
 
     return render_template("viewAnnouncementCard.html", a=to_detail(announcement))
+
+
+# ---- An announcement's attached file or image ----
+# Uploads live outside static/, so this route is the only way to open them,
+# and it uses the same rules as the announcement page: if you can't see the
+# announcement, its attachments are a 404 too.
+@bp.route("/announcements/<int:announcement_id>/attachments/<int:attachment_id>")
+@login_required
+def view_attachment(announcement_id, attachment_id):
+    stmt = db.select(Announcement.id).where(Announcement.id == announcement_id)
+    if db.session.execute(only_visible(stmt, get_role())).scalar_one_or_none() is None:
+        abort(404)
+
+    attachment = db.session.get(Attachment, attachment_id)
+    if attachment is None or attachment.announcement_id != announcement_id:
+        abort(404)
+
+    # Images are shown in the page; every other file is downloaded, under its
+    # original name rather than the random name it's stored as.
+    response = send_from_directory(current_app.config["UPLOAD_FOLDER"], attachment.file_path,
+                                   as_attachment=attachment.kind != "image",
+                                   download_name=attachment.name)
+    response.headers["X-Content-Type-Options"] = "nosniff"  # don't guess the type from the contents
+    response.headers["Cache-Control"] = "private"           # browser may cache it; shared caches may not
+    return response
