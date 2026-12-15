@@ -3,6 +3,7 @@ from enum import Enum
 from sqlalchemy import (
     CheckConstraint,
     Date,
+    DateTime,
     Enum as SQLAlchemyEnum,
     ForeignKey,
     Integer,
@@ -11,7 +12,7 @@ from sqlalchemy import (
     Text
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from datetime import date
+from datetime import date, datetime, timezone
 from .grades import MAX_GRADE, MIN_GRADE
 
 class AnnouncementTarget(Enum):
@@ -55,6 +56,11 @@ class Announcement(db.Model):
         cascade="all, delete-orphan",
         order_by="AnnouncementGrade.grade")
 
+    # Who has opened this announcement (see AnnouncementRead).
+    reads: Mapped[list["AnnouncementRead"]] = relationship("AnnouncementRead",
+        back_populates="announcement",
+        cascade="all, delete-orphan")
+
 
 class AnnouncementGrade(db.Model):
     """One grade an announcement is sent to (see models/grades.py for the numbering)."""
@@ -78,3 +84,15 @@ class Attachment(db.Model):
     announcement_id: Mapped[int] = mapped_column(ForeignKey("announcements.id"), nullable=False, index=True)
     announcement: Mapped["Announcement"] = relationship("Announcement", back_populates="attachments")
     
+
+class AnnouncementRead(db.Model):
+    """One user has opened one announcement.
+
+    Only reads are stored, so a new announcement is unread for everyone until
+    they open it: nothing needs to happen when it's posted.
+    """
+    __tablename__ = 'announcement_reads'
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    announcement_id: Mapped[int] = mapped_column(ForeignKey("announcements.id"), primary_key=True)
+    read_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+    announcement: Mapped["Announcement"] = relationship("Announcement", back_populates="reads")
