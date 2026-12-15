@@ -33,6 +33,14 @@
                href="{{ url_for('main.index') }}"><i class="bi bi-house-door me-1"></i>Home</a>
           </li>
           {% if current_user.is_authenticated %}
+            {# Highlighted on every announcement page: the list, "See more", a single
+               announcement, and sending one. request.blueprint is the part of the
+               endpoint before the dot, e.g. "announcements" in "announcements.view_all_announcements". #}
+            <li class="nav-item">
+              <a class="nav-link px-3 rounded {{ 'active fw-semibold' if request.blueprint in ('announcements', 'compose') }}"
+                 {% if request.endpoint == 'announcements.view_announcements' %}aria-current="page"{% endif %}
+                 href="{{ url_for('announcements.view_announcements') }}"><i class="bi bi-megaphone me-1"></i>Announcements</a>
+            </li>
             <li class="nav-item">
               <form method="post" action="{{ url_for('auth.logout') }}" class="d-inline">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -40,6 +48,19 @@
                   <i class="bi bi-box-arrow-right me-1"></i>Log out
                 </button>
               </form>
+            </li>
+          {% else %}
+            {# A plain link: logging in starts with a GET of the login page, so no
+               form or CSRF token is needed here (unlike Log out, which is a POST).
+               ?next= brings the user back to this page after logging in. #}
+            <li class="nav-item">
+              {% if request.endpoint == 'auth.login' %}
+                <a class="nav-link px-3 rounded active fw-semibold" aria-current="page"
+                   href="{{ url_for('auth.login') }}"><i class="bi bi-box-arrow-in-right me-1"></i>Log in</a>
+              {% else %}
+                <a class="nav-link px-3 rounded"
+                   href="{{ url_for('auth.login', next=request.path) }}"><i class="bi bi-box-arrow-in-right me-1"></i>Log in</a>
+              {% endif %}
             </li>
           {% endif %}
           {% endblock %}
